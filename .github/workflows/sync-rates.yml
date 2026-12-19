@@ -2,8 +2,8 @@ name: Sync Gold Rates & Deploy GitHub Pages
 
 on:
   schedule:
-    # Run every 30 minutes
-    - cron: '*/30 * * * *'
+    # Run every 15 minutes
+    - cron: '*/15 * * * *'
   workflow_dispatch:
   push:
     branches:
@@ -30,7 +30,12 @@ jobs:
         with:
           node-version: 20
 
-      - name: Sync Gold Rates from Upstream
+      - name: Install browser for widget reading
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Sync Gold Rates from GoldR widget
         run: node scripts/sync-rates.js
 
       - name: Commit and push if rates changed
